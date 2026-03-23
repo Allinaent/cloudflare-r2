@@ -1,0 +1,53 @@
+{
+  "name": "cloudflare-r2-seed",
+  "version": "1.0.0",
+  "description": "Cloudflare R2 图床客户端",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "electron:build": "npm run build && npm run build:electron && electron-builder",
+    "build:electron": "tsc --project tsconfig.electron.json",
+    "electron:dev": "npm run build:electron && concurrently \"vite --port 5173\" \"wait-on http://localhost:5173 && VITE_DEV_SERVER_URL=http://localhost:5173 electron .\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Allinaent/cloudflare-r2.git"
+  },
+  "keywords": [
+    "cloudflare",
+    "r2",
+    "图床",
+    "electron",
+    "vue"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Allinaent/cloudflare-r2/issues"
+  },
+  "homepage": "https://github.com/Allinaent/cloudflare-r2#readme",
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^25.5.0",
+    "@vitejs/plugin-vue": "^6.0.5",
+    "concurrently": "^8.2.2",
+    "electron": "^41.0.3",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.27.4",
+    "typescript": "^5.9.3",
+    "vite": "^8.0.1",
+    "vite-plugin-electron": "^0.29.1",
+    "vite-plugin-electron-renderer": "^0.14.6",
+    "vue": "^3.5.30",
+    "vue-tsc": "^2.1.10",
+    "wait-on": "^8.0.1"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.687.0",
+    "better-sqlite3": "^11.8.1",
+    "electron-store": "^10.0.0",
+    "element-plus": "^2.9.3"
+  }
+}
